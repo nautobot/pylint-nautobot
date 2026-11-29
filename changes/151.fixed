@@ -1,0 +1,1 @@
+Fixed `nb-incorrect-base-class` flagging test cases built on `nautobot.apps.testing.TestCase`, such as `FilterTestCases.FilterTestCase`, and changed its suggested base class to `nautobot.apps.testing.TestCase`.

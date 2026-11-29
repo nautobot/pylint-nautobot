@@ -60,7 +60,7 @@ _EXPECTED_ERRORS = {
         "col_offset": 0,
         "end_col_offset": 16,
         "node": _find_error_node,
-        "args": ("django.test.testcases.TransactionTestCase", "nautobot.apps.testing.TransactionTestCase"),
+        "args": ("django.test.testcases.TransactionTestCase", "nautobot.apps.testing.TestCase"),
     },
 }
 
@@ -77,3 +77,14 @@ class TestIncorrectBaseClassChecker(CheckerTestCase):
     @parametrize_good_files(__file__)
     def test_good(self, filename):
         assert_good_file(self, filename)
+
+    @parametrize_error_files(__file__, _EXPECTED_ERRORS)
+    def test_error_reported_for_every_module(self, filename, expected_error):
+        """The same checker instance must keep reporting after the first class it visits.
+
+        pylint creates one checker for the whole run, so a real project has many classes walked by a single
+        instance. `CheckerTestCase` builds a fresh checker per test, which hides any state the checker uses up.
+        Walking the same file twice on one instance reproduces a two-module run.
+        """
+        assert_error_file(self, filename, {**expected_error})
+        assert_error_file(self, filename, {**expected_error})
