@@ -432,8 +432,26 @@ def yamllint(context):
     ----
         context (obj): Used to run specific commands
     """
+<<<<<<< HEAD
     command = "yamllint . --format standard"
     run_command(context, command)
+=======
+    exec_cmd = "yamllint ."
+    run_command(context, exec_cmd)
+
+
+@task
+def cli(context):
+    """Enter the image to perform troubleshooting or dev work.
+
+    The local flag is set in the container, so `invoke` commands run there directly and do not start Docker again.
+
+    Args:
+        context (obj): Used to run specific commands
+    """
+    dev = f"docker run -it -e INVOKE_PYLINT_NAUTOBOT_LOCAL=True -v {context.pylint_nautobot.pwd}:/local {context.pylint_nautobot.image_name}:{context.pylint_nautobot.image_ver} /bin/bash"
+    context.run(f"{dev}", pty=True)
+>>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 
 @task(

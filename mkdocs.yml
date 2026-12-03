@@ -1,8 +1,8 @@
 ---
 dev_addr: "127.0.0.1:8001"
-edit_uri: "edit/main/pylint-nautobot/docs"
-site_dir: "pylint-nautobot/static/pylint-nautobot/docs"
+edit_uri: "edit/develop/docs"
 site_name: "Pylint Nautobot Documentation"
+<<<<<<< HEAD
 <<<<<<< HEAD
 site_url: "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
 =======
@@ -17,6 +17,9 @@ site_url: "https://pylint-nautobot.readthedocs.io/en/latest/"
 >>>>>>> af7478f (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 =======
 >>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+site_url: "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
+>>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 repo_url: "https://github.com/nautobot/pylint-nautobot"
 copyright: "Copyright &copy; The Authors"
 theme:
@@ -118,7 +121,7 @@ plugins:
         python:
           paths: ["."]
           options:
-            heading_level: 1
+            heading_level: 2
             show_root_heading: true
             show_root_members_full_path: true
             show_source: false
@@ -149,6 +152,7 @@ nav:
   - Developer Guide:
       - Extending the Library: "dev/extending.md"
       - Contributing to the Library: "dev/contributing.md"
+      - Code Reference: "dev/code_reference.md"
       - Development Environment: "dev/dev_environment.md"
       - Release Checklist: "dev/release_checklist.md"
       - Architecture Design Records: "dev/arch_decision.md"
