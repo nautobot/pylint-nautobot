@@ -7,10 +7,14 @@ on:  # yamllint disable-line rule:truthy rule:comments
 env:
   POETRY_VERSION: "2.1.3"
 <<<<<<< HEAD
+<<<<<<< HEAD
   PYTHON_VERSION: "3.12"
 =======
   PYTHON_VERSION: "3.14"
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+  PYTHON_VERSION: "3.14"
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
   INVOKE_PYLINT_NAUTOBOT_LOCAL: "True"
 
 jobs:
@@ -27,6 +31,7 @@ jobs:
           python-version: "${{ env.PYTHON_VERSION }}"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           poetry-install-options: "--no-root"
 =======
           poetry-install-options: "--with dev,docs"
@@ -34,6 +39,9 @@ jobs:
 =======
           poetry-install-options: "--with dev,docs"
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+          poetry-install-options: "--with dev,docs"
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
       - name: "Run Poetry Build"
         run: "poetry build"
 

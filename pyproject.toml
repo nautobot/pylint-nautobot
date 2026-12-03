@@ -6,6 +6,7 @@ authors = ["Network to Code, LLC <opensource@networktocode.com>"]
 readme = "README.md"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 homepage = "https://github.com/nautobot/pylint-nautobot"
 repository = "https://github.com/nautobot/pylint-nautobot"
 keywords = ["nautobot", "pylint"]
@@ -20,6 +21,11 @@ homepage = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
 repository = "https://github.com/nautobot/pylint-nautobot"
 documentation = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+homepage = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
+repository = "https://github.com/nautobot/pylint-nautobot"
+documentation = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 license = "Apache-2.0"
 classifiers = [
     "Intended Audience :: Developers",
@@ -42,6 +48,7 @@ python = ">=3.10,<3.15"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 pylint = ">=4.0.4,<5.0"
 pyyaml = ">=6.0.1"
 toml = ">=0.10.2"
@@ -59,6 +66,8 @@ all = []
 >>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 =======
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 pydantic = {version = "*", extras = ["dotenv"]}
 pydantic-settings = "*"
 toml = "^0.10.2"

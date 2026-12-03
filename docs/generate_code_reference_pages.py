@@ -1,13 +1,18 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 """Generate code reference pages."""
 =======
 """Generate the code reference page."""
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+"""Generate the code reference page."""
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 from pathlib import Path
 
 import mkdocs_gen_files
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 for file_path in Path("pylint-nautobot").rglob("*.py"):
     module_path = file_path.with_suffix("")
@@ -24,6 +29,8 @@ for file_path in Path("pylint-nautobot").rglob("*.py"):
 
     mkdocs_gen_files.set_edit_path(full_doc_path, file_path)
 =======
+=======
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 PACKAGE = "pylint_nautobot"
 
 modules = set()
@@ -42,4 +49,7 @@ with mkdocs_gen_files.open("dev/code_reference.md", "w") as fd:
 
 # The page is generated, so "edit this page" should lead to this script.
 mkdocs_gen_files.set_edit_path("dev/code_reference.md", "generate_code_reference_pages.py")
+<<<<<<< HEAD
 >>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+>>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
