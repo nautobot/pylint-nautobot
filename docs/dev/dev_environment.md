@@ -15,31 +15,7 @@ The [Invoke](http://www.pyinvoke.org/) library is used to provide some helper co
 
 - `local`: a boolean flag indicating if invoke tasks should be run on the host or inside the docker containers (default: False, commands will be run in docker containers)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT_NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> 3e7c854 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> 053372b (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> af7478f (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Using **Invoke** these configuration options can be overridden using [several methods](https://docs.pyinvoke.org/en/stable/concepts/configuration.html). Perhaps the simplest is setting an environment variable `INVOKE_PYLINT-NAUTOBOT_VARIABLE_NAME` where `VARIABLE_NAME` is the variable you are trying to override. There is an example `invoke.yml` (`invoke.example.yml`) in this directory which can be used as a starting point.
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 ### Docker Development Environment
 
@@ -54,18 +30,8 @@ This project is managed by [Python Poetry](https://python-poetry.org/) and has a
 Once you have Poetry and Docker installed you can run the following commands (in the root of the repository) to install all other development dependencies in an isolated Python virtual environment:
 
 ```shell
-<<<<<<< HEAD
-<<<<<<< HEAD
-poetry shell
-poetry install
-=======
 poetry install
 eval $(poetry env activate)
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-poetry install
-eval $(poetry env activate)
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 invoke build
 invoke start
 ```
@@ -86,15 +52,7 @@ The `pyproject.toml` file outlines all of the relevant dependencies for the proj
 - `tool.poetry.dependencies` - the main list of dependencies.
 - `tool.poetry.group.dev.dependencies` - development dependencies, to facilitate linting, testing, and documentation building.
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-The `poetry shell` command is used to create and enable a virtual environment managed by Poetry, so all commands ran going forward are executed within the virtual environment. This is similar to running the `source venv/bin/activate` command with virtualenvs. To install project dependencies in the virtual environment, you should run `poetry install` - this will install **both** project and development dependencies.
-=======
 The `poetry install` command creates a virtual environment managed by Poetry and installs **both** project and development dependencies in it. The `eval $(poetry env activate)` command then enables that virtual environment, so all commands ran going forward are executed within it. This is similar to running the `source venv/bin/activate` command with virtualenvs. (`poetry shell` is not part of Poetry 2.0 and later.)
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-The `poetry install` command creates a virtual environment managed by Poetry and installs **both** project and development dependencies in it. The `eval $(poetry env activate)` command then enables that virtual environment, so all commands ran going forward are executed within it. This is similar to running the `source venv/bin/activate` command with virtualenvs. (`poetry shell` is not part of Poetry 2.0 and later.)
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 For more details about Poetry and its commands please check out its [online documentation](https://python-poetry.org/docs/).
 

@@ -5,15 +5,6 @@ This document describes all new features and changes in the release. The format 
 ## Release Overview
 
 - Major features or milestones
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 - Changes to compatibility with Nautobot and/or other apps, libraries etc.
-=======
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 <!-- towncrier release notes start -->

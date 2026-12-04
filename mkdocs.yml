@@ -2,28 +2,7 @@
 dev_addr: "127.0.0.1:8001"
 edit_uri: "edit/develop/docs"
 site_name: "Pylint Nautobot Documentation"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 site_url: "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
-=======
-site_url: "https://pylint-nautobot.readthedocs.io/en/latest/"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 3e7c854 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 053372b (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> af7478f (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-site_url: "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-site_url: "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 repo_url: "https://github.com/nautobot/pylint-nautobot"
 copyright: "Copyright &copy; The Authors"
 theme:
@@ -116,9 +95,11 @@ markdown_extensions:
 
 plugins:
   - "search"
+  - "gen-files":
+      scripts:
+        - "docs/generate_code_reference_pages.py"
   - "glightbox":
       manual: true  # See https://blueswen.github.io/mkdocs-glightbox/flexibility/enable-by-image-or-page/
-  - "section-index"
   - "mkdocstrings":
       default_handler: "python"
       handlers:
@@ -148,6 +129,7 @@ nav:
       - Uninstall: "admin/uninstall.md"
       - Release Notes:
           - "admin/release_notes/index.md"
+          - v1.1: "admin/release_notes/version_1.1.md"
           - v1.0: "admin/release_notes/version_1.0.md"
           - v0.4: "admin/release_notes/version_0.4.md"
           - v0.3: "admin/release_notes/version_0.3.md"

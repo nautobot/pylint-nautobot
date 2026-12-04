@@ -2,15 +2,7 @@
 
 Pull requests are welcomed and automatically built and tested against multiple versions of Python through GitHub Actions. 
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-Except for unit tests, testing is only supported on Python 3.13.
-=======
 Except for unit tests, testing is only supported on Python 3.14.
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-Except for unit tests, testing is only supported on Python 3.14.
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 The project is packaged with a light development environment based on `Docker` to help with the local development of the project and to run tests within GitHub Actions.
 
@@ -82,28 +74,4 @@ When a new release is created the following should happen.
 - A post release PR is created with.
     - Change the version from `<major>.<minor>.<patch>` to `<major>.<minor>.<patch + 1>-beta` pyproject.toml.
     - Set the PR to the `develop`.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     - Once tests pass, merge.
-=======
-    - Once tests pass, merge.
->>>>>>> 3e7c854 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-    - Once tests pass, merge.
->>>>>>> 053372b (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-    - Once tests pass, merge.
->>>>>>> af7478f (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-    - Once tests pass, merge.
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-    - Once tests pass, merge.
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-    - Once tests pass, merge.
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
