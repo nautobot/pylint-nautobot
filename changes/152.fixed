@@ -1,0 +1,1 @@
+Fixed `nb-incorrect-base-class` flagging models built on `nautobot.apps.models.OrganizationalModel` or `BaseModel`.

@@ -1,0 +1,1 @@
+Fixed `nb-incorrect-base-class` only checking the first class in a pylint run, so apps may see new findings for classes that were never checked before.

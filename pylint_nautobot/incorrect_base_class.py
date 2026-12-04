@@ -17,7 +17,7 @@ _CLASS_MAPPING = (
     },
     {
         "incorrect": "django.db.models.base.Model",
-        "correct": "nautobot.core.models.generics.PrimaryModel",
+        "correct": "nautobot.core.models.BaseModel",
         "display": "nautobot.apps.models.PrimaryModel",
     },
     {
@@ -40,8 +40,8 @@ _CLASS_MAPPING = (
     {
         "versions": ">=2.0",
         "incorrect": "django.test.testcases.TransactionTestCase",
-        "correct": "nautobot.core.testing.TransactionTestCase",
-        "display": "nautobot.apps.testing.TransactionTestCase",
+        "correct": "nautobot.core.testing.mixins.NautobotTestCaseMixin",
+        "display": "nautobot.apps.testing.TestCase",
     },
 )
 
@@ -73,7 +73,7 @@ class NautobotIncorrectBaseClassChecker(BaseChecker):
         """Initialize the checker."""
         super().__init__(*args, **kwargs)
 
-        self.mappings = (
+        self.mappings = tuple(
             _Mapping(item["incorrect"], item["correct"], item.get("display", item["correct"]))
             for item in _CLASS_MAPPING
             if is_version_compatible(item.get("versions", ""))
