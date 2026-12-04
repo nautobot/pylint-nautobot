@@ -92,20 +92,8 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        python-version: ["3.10"]
         nautobot-version: ["2.4", "3.0"]
-=======
-        python-version: ["3.10", "3.14"]
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-        python-version: ["3.11", "3.14"]
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-        python-version: ["3.11", "3.14"]
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+        python-version: ["3.11"]
     env:
       INVOKE_PYLINT_NAUTOBOT_PYTHON_VER: "${{ matrix.python-version }}"
       INVOKE_PYLINT_NAUTOBOT_NAUTOBOT_VER: "${{ matrix.nautobot-version }}"
@@ -142,8 +130,6 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-<<<<<<< HEAD
-<<<<<<< HEAD
         python-version: ["3.12"]
         nautobot-version: ["2.4", "3.0"]
         include:
@@ -162,25 +148,7 @@ jobs:
     runs-on: "ubuntu-latest"
     env:
       INVOKE_PYLINT_NAUTOBOT_PYTHON_VER: "${{ matrix.python-version }}"
-<<<<<<< HEAD
       INVOKE_PYLINT_NAUTOBOT_NAUTOBOT_VER: "${{ matrix.nautobot-version }}"
-=======
-      INVOKE_PYLINT_NAUTOBOT_LOCAL: "True"
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-        python-version: ["3.11", "3.14"]
-    runs-on: "ubuntu-latest"
-    env:
-      INVOKE_PYLINT_NAUTOBOT_PYTHON_VER: "${{ matrix.python-version }}"
-      INVOKE_PYLINT_NAUTOBOT_LOCAL: "True"
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-        python-version: ["3.11", "3.14"]
-    runs-on: "ubuntu-latest"
-    env:
-      INVOKE_PYLINT_NAUTOBOT_PYTHON_VER: "${{ matrix.python-version }}"
-      INVOKE_PYLINT_NAUTOBOT_LOCAL: "True"
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
     steps:
       - name: "Check out repository code"
         uses: "actions/checkout@v7"
@@ -188,16 +156,13 @@ jobs:
         uses: "networktocode/gh-action-setup-poetry-environment@v7"
         with:
           poetry-version: "2.1.3"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       - name: "Get image version"
         run: "echo INVOKE_PYLINT_NAUTOBOT_IMAGE_VER=`poetry version -s`-py${{ matrix.python-version }} >> $GITHUB_ENV"
       - name: "Set up Docker Buildx"
         id: "buildx"
-        uses: "docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2"  # v3.10.0
+        uses: "docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e"  # v4.3.0
       - name: "Build"
-        uses: "docker/build-push-action@ca052bb54ab0790a636c9b5f226502c73d547a25"  # v5.4.0
+        uses: "docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a"  # v7.3.0
         with:
           builder: "${{ steps.buildx.outputs.name }}"
           context: "./"
@@ -210,12 +175,6 @@ jobs:
           build-args: |
             PYTHON_VER=${{ matrix.python-version }}
             NAUTOBOT_VER=${{ matrix.nautobot-version }}
-=======
->>>>>>> 4c1a07e (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> bbf6ef9 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 985b2dc (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
       - name: "Run Tests"
         run: "poetry run invoke pytest"
   changelog:
