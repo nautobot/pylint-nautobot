@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/nautobot/pylint-nautobot/main/docs/images/icon-pylint-nautobot.png" class="logo" height="200px">
   <br>
   <a href="https://github.com/nautobot/pylint-nautobot/actions"><img src="https://github.com/nautobot/pylint-nautobot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://docs.nautobot.com/projects/pylint-nautobot/en/latest"><img src="https://readthedocs.org/projects/pylint-nautobot/badge/"></a>
+  <a href="https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"><img src="https://readthedocs.org/projects/pylint-nautobot/badge/"></a>
   <a href="https://pypi.org/project/pylint-nautobot/"><img src="https://img.shields.io/pypi/v/pylint-nautobot"></a>
   <a href="https://pypi.org/project/pylint-nautobot/"><img src="https://img.shields.io/pypi/dm/pylint-nautobot"></a>
   <br>
@@ -17,12 +17,12 @@ This project contains custom [pylint](https://github.com/pylint-dev/pylint) rule
 
 ## Documentation
 
-Full documentation for this project can be found over on the [Nautobot Docs](https://docs.nautobot.com) website:
+Full documentation for this library can be found over on the [Pylint Nautobot Docs](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/) website:
 
-- [Getting Started](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/getting_started/).
-- [Development](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/development).
-- [Release Notes / Changelog](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/release_notes/).
-- [Frequently Asked Questions](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/faq/).
+- [User Guide](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/user/lib_overview/) - Overview, Using the Library, Getting Started.
+- [Administrator Guide](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the Library.
+- [Developer Guide](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/dev/contributing/) - Extending the Library, Code Reference, Contribution Guide.
+- [Release Notes / Changelog](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/admin/release_notes/).
 
 ### Contributing to the Documentation
 
@@ -34,4 +34,4 @@ Any PRs with fixes or improvements are very welcome!
 
 ## Questions
 
-For any questions or comments, please check the [FAQ](https://docs.nautobot.com/projects/pylint-nautobot/en/latest/faq/) first. Feel free to also swing by the [Network to Code Slack](https://networktocode.slack.com/) (channel `#nautobot`), sign up [here](http://slack.networktocode.com/) if you don't have an account.
+For any questions or comments, feel free to swing by the [Network to Code Slack](https://networktocode.slack.com/) (channel `#nautobot`), sign up [here](http://slack.networktocode.com/) if you don't have an account.

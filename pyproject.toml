@@ -4,7 +4,7 @@ version = "1.1.1a0"
 description = "Custom Pylint rules for Nautobot"
 authors = ["Network to Code, LLC <opensource@networktocode.com>"]
 readme = "README.md"
-homepage = "https://github.com/nautobot/pylint-nautobot"
+homepage = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
 repository = "https://github.com/nautobot/pylint-nautobot"
 keywords = ["nautobot", "pylint"]
 documentation = "https://docs.nautobot.com/projects/pylint-nautobot/en/latest/"
@@ -18,11 +18,6 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-]
-
-include = [
-    # Poetry by default will exclude files that are in .gitignore
-    { path = "pylint-nautobot/static/pylint-nautobot/docs/**/*", format = ["sdist", "wheel"] }
 ]
 
 packages = [
