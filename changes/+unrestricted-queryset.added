@@ -1,0 +1,1 @@
+Added the `nb-unrestricted-queryset` and `nb-possible-unrestricted-queryset` rules, which flag queries in views, viewsets, and UI components that are not restricted to the requesting user's object permissions.

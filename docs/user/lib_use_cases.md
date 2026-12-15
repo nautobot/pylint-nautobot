@@ -64,6 +64,38 @@ All rules also have additional information that can be viewed with the `--help-m
 
 Because Python is a dynamically-typed language, sometimes `pylint` can't infer with 100% certainty whether a given rule applies to a given line of code. In `pylint-nautobot` the convention is to name such rules as `nb-possible-*` to indicate that uncertainty, for example `nb-possible-readonly-cable-attribute` flags lines where there's assignment to a `cable` attribute that may be (but is not definitively) read-only in its implementation - contrast to `nb-readonly-cable-attribute`, which flags lines where `pylint` is _confident_ that the assignment is incorrect. When encountering a `nb-possible-` message from `pylint`, you'll have to evaluate whether the message is relevant (and should be fixed) or a false positive (in which case an inline `# pylint: disable=...` comment should be added).
 
+## Unrestricted QuerySets in Views
+
+Nautobot enforces object-level permissions by calling `.restrict(request.user, <action>)` on a queryset. The generic views, `NautobotUIViewSet`, and the REST API viewsets restrict their own `queryset` attribute automatically, but any other query made while handling a request sees every object in the database. Such a query can show, or change, objects the user has no permission for.
+
+`nb-unrestricted-queryset` flags these queries in methods of UI views, REST API views and viewsets, UI components (panels, tabs, and buttons from `nautobot.core.ui.object_detail`), and module-level functions that take `request` as their first argument or use `@api_view`:
+
+- `Model.objects.<method>(...)` chains that have no `.restrict(...)` call. This covers:
+    - Reads, such as `get()`, `filter()`, `all()`, `exists()`, and `count()`.
+    - Bulk writes: `update()` and `delete()`.
+- `get_object_or_404()` and `get_list_or_404()` called with a model class or its bare manager (`Model` or `Model.objects`) rather than a restricted queryset.
+
+```python
+# Flagged
+status = Status.objects.get(pk=request.POST["status"])
+device = get_object_or_404(Device, pk=pk)
+
+# Not flagged
+status = Status.objects.restrict(request.user, "view").get(pk=request.POST["status"])
+device = get_object_or_404(Device.objects.restrict(request.user, "view"), pk=pk)
+```
+
+The manager methods `create()`, `bulk_create()`, `none()`, and `Job.objects.check_perms()` are not flagged, because they cannot return or change existing objects. A query is also not flagged when its result is passed to `restrict_queryset()`, when it is assigned to a variable that is restricted later in the same function, or when it is the return value of `ObjectsTablePanel.get_table_data_queryset()`, which Nautobot restricts itself. Models that do not inherit from Nautobot's `BaseModel`, such as `ContentType`, cannot be restricted and are not flagged. When the model cannot be determined, for example in `model.objects.get(...)` where `model` is a function parameter, `nb-possible-unrestricted-queryset` is reported instead (see [Uncertainty in Rules](#uncertainty-in-rules)).
+
+When an unrestricted query is intentional, disable the message on that line and say why:
+
+```python
+# The merge tool moves primary IPs regardless of the user's Device permissions; see the permissions guide.
+Device.objects.filter(pk__in=device_pks).update(primary_ip4=merged_ip)  # pylint: disable=nb-unrestricted-queryset
+```
+
+These rules cannot detect objects reached through a foreign key or related manager, such as `instance.untagged_vlan` or `instance.children.all()`, which are also unrestricted. Review those by hand.
+
 ## Supporting More Than One Nautobot Version
 
 Rules are enabled based on the Nautobot version your project depends on (either explicitly in a `poetry.lock` file, or if not present, the version of Nautobot installed in the current Python environment), so if your project supports multiple versions, the rules may flag code that is valid for one version but invalid for another, even if you have written appropriate branching logic (with checks like `if nautobot.__version__.startswith("3."):`) to correctly handle these variants. In this case, once you have tested and verified that logic against the relevant Nautobot versions, you will likely need to write appropriate inline `# pylint: disable=...` comments to mark the different code paths as intentional.

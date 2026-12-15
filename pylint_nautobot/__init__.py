@@ -15,6 +15,7 @@ from .q_search_filter import NautobotUseSearchFilterChecker
 from .replaced_models import NautobotReplacedModelsImportChecker
 from .string_field_blank_null import NautobotStringFieldBlankNull
 from .sub_class_name import NautobotSubClassNameChecker
+from .unrestricted_queryset import NautobotUnrestrictedQuerySetChecker
 from .use_fields_all import NautobotUseFieldsAllChecker
 from .utils import is_version_compatible
 
@@ -31,6 +32,7 @@ CHECKERS = [
     NautobotReplacedModelsImportChecker,
     NautobotStringFieldBlankNull,
     NautobotSubClassNameChecker,
+    NautobotUnrestrictedQuerySetChecker,
     NautobotUseFieldsAllChecker,
     NautobotUseSearchFilterChecker,
 ]
