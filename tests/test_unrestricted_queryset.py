@@ -3,7 +3,7 @@
 from astroid.nodes import Attribute, Call
 from pylint.testutils import CheckerTestCase
 
-from pylint_nautobot.unrestricted_queryset import NautobotUnrestrictedQuerysetChecker
+from pylint_nautobot.unrestricted_queryset import NautobotUnrestrictedQuerySetChecker
 
 from .utils import assert_error_file, assert_good_file, parametrize_error_files, parametrize_good_files
 
@@ -44,6 +44,16 @@ _EXPECTED_ERRORS = {
         "node": _find_shortcut_call,
         "args": ("get_object_or_404(Device, ...)",),
     },
+    "get_object_or_404_manager": {
+        "versions": ">=2",
+        "msg_id": "nb-unrestricted-queryset",
+        "line": 8,
+        "end_line": 8,
+        "col_offset": 15,
+        "end_col_offset": 55,
+        "node": _find_shortcut_call,
+        "args": ("get_object_or_404(Device.objects, ...)",),
+    },
     "nested_function": _manager_error(8, 19, "Device"),
     "panel": _manager_error(7, 33, "Device", versions=">=2.4"),
     "possible_model_parameter": _manager_error(6, 15, "model", msg_id="nb-possible-unrestricted-queryset"),
@@ -52,10 +62,10 @@ _EXPECTED_ERRORS = {
 }
 
 
-class TestUnrestrictedQuerysetChecker(CheckerTestCase):
+class TestUnrestrictedQuerySetChecker(CheckerTestCase):
     """Test the unrestricted queryset checker."""
 
-    CHECKER_CLASS = NautobotUnrestrictedQuerysetChecker
+    CHECKER_CLASS = NautobotUnrestrictedQuerySetChecker
 
     @parametrize_error_files(__file__, _EXPECTED_ERRORS)
     def test_error(self, filename, expected_error):

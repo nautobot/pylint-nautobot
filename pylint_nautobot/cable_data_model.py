@@ -21,7 +21,7 @@ from .utils import find_ancestor
 # Django's async ORM variants delegate to their sync counterparts, so they reach the same shims and are
 # classified identically. Only the methods Django actually provides an `a`-prefixed form for are listed.
 
-# Queryset methods whose keyword arguments are field lookups that the 3.2 shims rewrite.
+# QuerySet methods whose keyword arguments are field lookups that the 3.2 shims rewrite.
 TRANSLATED_LOOKUP_METHODS = frozenset({"aget", "exclude", "filter", "get"})
 
 # `Cable.objects` also routes the lookup half of these through `filter()`/`get()`.

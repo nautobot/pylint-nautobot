@@ -82,7 +82,7 @@ def _is_restrict_of(node: nodes.Call, name: str) -> bool:
     return False
 
 
-class NautobotUnrestrictedQuerysetChecker(BaseChecker):
+class NautobotUnrestrictedQuerySetChecker(BaseChecker):
     """Flag queries in views, viewsets and UI components that are not restricted to the user's permissions."""
 
     version_specifier = ">=1"
@@ -95,8 +95,8 @@ class NautobotUnrestrictedQuerysetChecker(BaseChecker):
             "Queries made in a view, viewset or UI component must be restricted with "
             "`.restrict(request.user, <action>)` so that users cannot see or change objects outside their "
             "object-level permissions. Only the view's own `queryset` attribute is restricted automatically. "
-            "Pass a restricted queryset, not a model class, to `get_object_or_404()`. When an unrestricted query "
-            "is intentional, disable this message on that line with a comment explaining why.",
+            "Pass a restricted queryset, not a model class or manager, to `get_object_or_404()`. When an "
+            "unrestricted query is intentional, disable this message on that line with a comment explaining why.",
         ),
         "W4295": (
             "`%s` may not be restricted to the requesting user's object permissions.",
@@ -130,7 +130,7 @@ class NautobotUnrestrictedQuerysetChecker(BaseChecker):
             self.add_message(message, node=node, args=(node.as_string(),))
 
     def visit_call(self, node: nodes.Call):
-        """Check `get_object_or_404(<Model>, ...)` and `get_list_or_404(<Model>, ...)`."""
+        """Check `get_object_or_404()` and `get_list_or_404()` called with a model class or its bare manager."""
         name = _called_name(node)
         if name not in SHORTCUT_FUNCTIONS:
             return
@@ -144,8 +144,14 @@ class NautobotUnrestrictedQuerysetChecker(BaseChecker):
         if not isinstance(klass, (nodes.Name, nodes.Attribute)) or self._view_function(node) is None:
             return
 
-        if _classify_model(klass, uninferable=None):
-            self.add_message(_DEFINITE, node=node, args=(f"{name}({klass.as_string()}, ...)",))
+        if isinstance(klass, nodes.Attribute) and klass.attrname == "objects":
+            # A bare manager, as in `get_object_or_404(Device.objects, ...)`, is as unrestricted as the model class.
+            # `visit_attribute` skips it because no method is called on it, so classify the model it belongs to.
+            message = _classify_model(klass.expr, uninferable=_POSSIBLE)
+        else:
+            message = _classify_model(klass, uninferable=None)
+        if message:
+            self.add_message(message, node=node, args=(f"{name}({klass.as_string()}, ...)",))
 
     @staticmethod
     def _manager_chain(node: nodes.Attribute) -> tuple:

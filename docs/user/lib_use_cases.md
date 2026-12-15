@@ -64,14 +64,16 @@ All rules also have additional information that can be viewed with the `--help-m
 
 Because Python is a dynamically-typed language, sometimes `pylint` can't infer with 100% certainty whether a given rule applies to a given line of code. In `pylint-nautobot` the convention is to name such rules as `nb-possible-*` to indicate that uncertainty, for example `nb-possible-readonly-cable-attribute` flags lines where there's assignment to a `cable` attribute that may be (but is not definitively) read-only in its implementation - contrast to `nb-readonly-cable-attribute`, which flags lines where `pylint` is _confident_ that the assignment is incorrect. When encountering a `nb-possible-` message from `pylint`, you'll have to evaluate whether the message is relevant (and should be fixed) or a false positive (in which case an inline `# pylint: disable=...` comment should be added).
 
-## Unrestricted Querysets in Views
+## Unrestricted QuerySets in Views
 
 Nautobot enforces object-level permissions by calling `.restrict(request.user, <action>)` on a queryset. The generic views, `NautobotUIViewSet`, and the REST API viewsets restrict their own `queryset` attribute automatically, but any other query made while handling a request sees every object in the database. Such a query can show, or change, objects the user has no permission for.
 
 `nb-unrestricted-queryset` flags these queries in methods of UI views, REST API views and viewsets, UI components (panels, tabs, and buttons from `nautobot.core.ui.object_detail`), and module-level functions that take `request` as their first argument or use `@api_view`:
 
-- `Model.objects.<method>(...)` chains with no `.restrict(...)`, for reads (`get`, `filter`, `all`, `exists`, `count`, and so on) and for bulk writes (`update`, `delete`). `create()`, `bulk_create()`, `none()`, and `Job.objects.check_perms()` are not flagged.
-- `get_object_or_404(Model, ...)` and `get_list_or_404(Model, ...)` with a model class rather than a restricted queryset.
+- `Model.objects.<method>(...)` chains that have no `.restrict(...)` call. This covers:
+    - Reads, such as `get()`, `filter()`, `all()`, `exists()`, and `count()`.
+    - Bulk writes: `update()` and `delete()`.
+- `get_object_or_404()` and `get_list_or_404()` called with a model class or its bare manager (`Model` or `Model.objects`) rather than a restricted queryset.
 
 ```python
 # Flagged
@@ -83,7 +85,7 @@ status = Status.objects.restrict(request.user, "view").get(pk=request.POST["stat
 device = get_object_or_404(Device.objects.restrict(request.user, "view"), pk=pk)
 ```
 
-A query is not flagged when its result is passed to `restrict_queryset()`, when it is assigned to a variable that is restricted later in the same function, or when it is the return value of `ObjectsTablePanel.get_table_data_queryset()`, which Nautobot restricts itself. Models that do not inherit from Nautobot's `BaseModel`, such as `ContentType`, cannot be restricted and are not flagged. When the model cannot be determined, for example in `model.objects.get(...)` where `model` is a function parameter, `nb-possible-unrestricted-queryset` is reported instead (see [Uncertainty in Rules](#uncertainty-in-rules)).
+The manager methods `create()`, `bulk_create()`, `none()`, and `Job.objects.check_perms()` are not flagged, because they cannot return or change existing objects. A query is also not flagged when its result is passed to `restrict_queryset()`, when it is assigned to a variable that is restricted later in the same function, or when it is the return value of `ObjectsTablePanel.get_table_data_queryset()`, which Nautobot restricts itself. Models that do not inherit from Nautobot's `BaseModel`, such as `ContentType`, cannot be restricted and are not flagged. When the model cannot be determined, for example in `model.objects.get(...)` where `model` is a function parameter, `nb-possible-unrestricted-queryset` is reported instead (see [Uncertainty in Rules](#uncertainty-in-rules)).
 
 When an unrestricted query is intentional, disable the message on that line and say why:
 
